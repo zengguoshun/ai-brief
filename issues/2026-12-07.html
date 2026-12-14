@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 简报 · 2026-12-07</title>
+<!--
+  精简长版简报：视觉参考 gathering.xian.li/semireport。内容＝2026-12-07 期定稿精简
+  （口径更新重跑·设计师工具扩义；论断、数字、数据出处/状态限定、来源不删，只压表述）。
+  六节结构（无关键数字/图表/时间线模块）；只交 HTML。
+  字号红线：正文 ≥14px、注释 ≥12px；对比度：正文 #333 对白 12.6:1，注释 #6b6b6b 对白 5.3:1。
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+  :root{
+    --black:#141414; --dark:#1a1a1a; --body:#333333; --secondary:#5f5f5f; --tertiary:#6b6b6b;
+    --border:#e0e0e0; --light:#ececec; --bg:#fafaf8; --white:#ffffff;
+    --red:#c0392b; --red-bg:#fdf2f2; --tag-bg:#f5f5f3;
+    --font:'Noto Sans SC','HarmonyOS Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --mono:'JetBrains Mono','Menlo','Consolas',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font);color:var(--body);background:var(--white);line-height:1.8;font-size:15px}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;flex-wrap:nowrap}
+  .nav-brand{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--dark);white-space:nowrap}
+  .nav-right{font-family:var(--mono);font-size:14px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== COVER ZONE ===== */
+  .cover-zone{background:var(--white)}
+  .hero{max-width:760px;margin:0 auto;padding:80px 24px 40px}
+  .hero-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,56px);font-weight:700;color:var(--black);line-height:1.18;letter-spacing:-.02em;margin-bottom:26px}
+  .hero-subtitle{font-size:16px;font-weight:400;color:var(--secondary);line-height:1.85;border-left:2px solid var(--border);padding-left:20px;max-width:580px}
+  .hero-meta{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+  .hero-meta-item{font-family:var(--mono);font-size:12px;color:var(--tertiary);padding:5px 12px;background:var(--white);border:1px solid var(--light);border-radius:4px}
+
+  /* ===== TOC ===== */
+  .toc{max-width:760px;margin:0 auto;padding:0 24px 48px}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+  .toc-item{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--body);transition:background .12s}
+  .toc-item:hover{background:var(--tag-bg);text-decoration:none}
+  .toc-num{font-family:var(--mono);font-size:12px;color:var(--red)}
+  .toc-label{font-size:14px;font-weight:500}
+
+  /* ===== CONTENT ZONE ===== */
+  .content-zone{background:var(--bg);border-top:1px solid var(--border);padding-top:64px}
+  .content{max-width:760px;margin:0 auto;padding:0 24px}
+  .section{margin-bottom:64px}
+  .section-head{margin-bottom:28px}
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em;display:block;margin-bottom:4px}
+  .section-title{font-size:26px;font-weight:700;color:var(--black);line-height:1.25;margin-bottom:4px}
+  .section-sub{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ===== DIGEST（本期要点） ===== */
+  .digest{list-style:none}
+  .digest li{padding:16px 0;border-bottom:1px solid var(--light);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .digest-num{font-family:var(--mono);font-size:12px;color:var(--white);background:var(--dark);padding:2px 8px;border-radius:3px;flex-shrink:0}
+  .digest-text{font-size:15px;color:var(--dark);font-weight:500;line-height:1.75;flex:1 1 260px}
+  .digest-text b{font-weight:700}
+  .digest-ref{font-family:var(--mono);font-size:12px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== ITEMS（条目） ===== */
+  .item{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--light)}
+  .item:last-child{border-bottom:none}
+  .item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--secondary);background:var(--tag-bg);padding:2px 9px;border-radius:3px}
+  .tag.cat{color:var(--red);background:var(--red-bg)}
+  .item-title{font-size:18px;font-weight:700;color:var(--dark);line-height:1.45;margin-bottom:8px}
+  .item-title .no{font-family:var(--mono);color:var(--red);margin-right:10px;font-size:15px}
+  .item-text{font-size:15px;color:var(--body);line-height:1.85}
+  .item-text b{color:var(--dark)}
+  .hl-box{padding:14px 18px;margin:14px 0;border-radius:0 6px 6px 0}
+  .hl-box .label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .hl-box p{font-size:14px;line-height:1.8}
+  .hl-box.warn{background:linear-gradient(90deg,#fdf8f7,transparent);border-left:3px solid var(--red)}
+  .hl-box.warn .label{color:var(--red)}
+  .hl-box.warn p{color:var(--body)}
+  .hl-box.why{background:var(--tag-bg);border-left:3px solid var(--black)}
+  .hl-box.why .label{color:var(--tertiary)}
+  .hl-box.why p{color:var(--dark)}
+  .item-sources{margin-top:10px}
+  .item-sources a{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-decoration:none;border-bottom:1px dotted var(--border);margin-right:12px;transition:color .12s,border-color .12s}
+  .item-sources a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+  /* ===== READING（建议跟进） ===== */
+  .reading{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--light)}
+  .reading:last-child{border-bottom:none}
+  .reading-num{font-family:var(--mono);font-size:22px;color:var(--secondary);line-height:1;padding-top:4px}
+  .reading-title{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px}
+  .reading-desc{font-size:14px;color:var(--secondary);line-height:1.8}
+
+  /* ===== FOOTER ===== */
+  .site-footer{max-width:760px;margin:48px auto 0;padding:24px 24px 56px;border-top:1px solid var(--border);font-family:var(--font);font-size:14px;color:var(--tertiary);line-height:1.9}
+
+  /* ===== MOBILE ===== */
+  @media (max-width:720px){
+    body{font-size:14.5px}
+    .nav-inner{padding:0 16px;height:52px}
+    .nav-brand{font-size:12px;letter-spacing:.08em}
+    .nav-right{font-size:14px}
+    .hero{padding:44px 20px 32px}
+    .hero-label{margin-bottom:14px}
+    .hero h1{margin-bottom:20px}
+    .hero-subtitle{font-size:14.5px;padding-left:14px}
+    .hero-meta{margin-top:22px;gap:8px}
+    .toc{padding:0 0 32px}
+    .toc-grid{display:flex;flex-wrap:nowrap;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+    .toc-grid::-webkit-scrollbar{display:none}
+    .toc-item{flex-shrink:0;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;background:var(--white);border:1px solid var(--light);border-radius:10px;min-width:110px}
+    .toc-item:hover{background:var(--white)}
+    .toc-label{white-space:nowrap}
+    .content-zone{padding-top:40px}
+    .content{padding:0 20px}
+    .section{margin-bottom:48px}
+    .section-title{font-size:22px}
+    .digest li{padding:14px 0;gap:8px}
+    .digest-text{flex-basis:100%;margin-top:4px}
+    .item-title{font-size:17px}
+    .item-text{font-size:14.5px}
+    .hl-box{padding:12px 14px;margin:12px 0}
+    .hl-box p{font-size:14px}
+    .reading{gap:12px;padding:18px 0}
+    .reading-title{font-size:15px}
+    .reading-desc{font-size:14px}
+    .site-footer{padding:24px 20px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">AI 简报</div>
+    <div class="nav-right">12-05 ～ 12-07（UTC）</div>
+  </div>
+</nav>
+
+<div class="cover-zone">
+
+  <div class="hero">
+    <div class="hero-label">Briefing</div>
+    <h1>AI 简报<br>2026-12-07</h1>
+    <div class="hero-subtitle">本期 16 条情报，一眼看清什么值得动手；全文经事实核查，数据出处与状态随文标注。</div>
+    <div class="hero-meta">
+      <span class="hero-meta-item">2026-12-07</span>
+      <span class="hero-meta-item">覆盖 12-05 ～ 12-07（UTC）</span>
+      <span class="hero-meta-item">16 Items</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-grid">
+      <a class="toc-item" href="#digest"><span class="toc-num">01</span><span class="toc-label">本期要点</span></a>
+      <a class="toc-item" href="#s1"><span class="toc-num">02</span><span class="toc-label">重大发布与模型更新</span></a>
+      <a class="toc-item" href="#s2"><span class="toc-num">03</span><span class="toc-label">技术与研究</span></a>
+      <a class="toc-item" href="#s3"><span class="toc-num">04</span><span class="toc-label">开源与工具</span></a>
+      <a class="toc-item" href="#s4"><span class="toc-num">05</span><span class="toc-label">行业动态</span></a>
+      <a class="toc-item" href="#follow"><span class="toc-num">06</span><span class="toc-label">建议跟进</span></a>
+    </div>
+  </div>
+
+</div>
+
+<div class="content-zone">
+<div class="content">
+
+  <!-- 01 本期要点 -->
+  <div class="section" id="digest">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">本期要点</h2>
+      <div class="section-sub">Digest</div>
+    </div>
+    <ul class="digest">
+      <li><span class="digest-num">01</span><span class="digest-text"><b>密码学双线＋政策收紧</b>——OpenAI 与 Anthropic 测试未发布模型时各自发现现有密码学底层数学弱点（后量子迁移提前到 2027 上半年）；NSA 据报拟限制 AI 密码学研究（尚未正式提案）。</span><span class="digest-ref">条 6、13</span></li>
+      <li><span class="digest-num">02</span><span class="digest-text"><b>AI 设计师工具商业与开源并进</b>——Figma 实时协作画布进 ChatGPT、agent 新增视频参考；Penpot 2.20 让 agent 跨文件在真实设计系统上干活。</span><span class="digest-ref">条 9、10</span></li>
+      <li><span class="digest-num">03</span><span class="digest-text"><b>Apple FastFrames：视频生成进入逐帧可交互延迟区间且权重开放</b>（1.3B 单卡 36ms/帧，Apple 自测）——AIGC 视频赛道本周最大发布。</span><span class="digest-ref">条 3</span></li>
+      <li><span class="digest-num">04</span><span class="digest-text"><b>Ergo-1.0 与 Xing4.1 一中美一中</b>——Amazon 首个自研开源权重前沿模型（1.1T MoE、$1/$3、权重可下载）；Xing4.1 国产万卡训练大 MoE 权重开源。</span><span class="digest-ref">条 1、2</span></li>
+      <li><span class="digest-num">05</span><span class="digest-text"><b>庞加莱怪球手稿</b>若成立将推翻光滑 4 维庞加莱猜想——预印本、未经同行评审，人工数学评审刚开始。</span><span class="digest-ref">条 5</span></li>
+    </ul>
+  </div>
+
+  <!-- 02 一 重大发布与模型更新 -->
+  <div class="section" id="s1">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">一　重大发布与模型更新</h2>
+      <div class="section-sub">Releases & Model Updates</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 01</span><span class="tag">12-01</span><span class="tag">窗口外 · 早 4 天</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">01</span>Amazon 发布首个自研开源权重模型 Ergo-1.0</h3>
+      <div class="item-text">1.1T 参数 MoE（激活 55B）、1M 上下文 / 128K 输出，Bedrock 上 400+ 输出 token/s（Trainium3）、Turbo 模式 2,200 token/s（限预览、定价待定）；定价 $1/$3 每百万输入/输出 token（Global 档）；权重可从 Hugging Face 下载，SGLang/vLLM 首日支持。</div>
+      <div class="hl-box warn"><div class="label">数据出处 · 窗口外</div><p>Amazon 自评在 7 个编码基准上居美国开源权重模型第一（无第三方复核）。窗口外 · 早 4 天（12/1 发布）：re:Invent 周最大模型发布、12/5 仍是开源权重讨论焦点、权重已可下载而非纸面发布。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>首个美国大厂自研并直接放出权重的前沿开源模型，与 Xing4.1 一中美一中，对关注可自部署大模型的团队是新选项。</p></div>
+      <div class="item-sources"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/">AWS What's New</a> <a href="https://www.aboutamazon.com/amazon-ergo">aboutamazon</a> <a href="https://huggingface.co/Amazon-FMR/Ergo">HF model card</a> <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">TechCrunch</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 02</span><span class="tag">报告 11-17</span><span class="tag">权重 11-23</span><span class="tag">发布 12-04</span><span class="tag">窗口外</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">02</span>中国电信 Xing4.1-Preview 权重开源</h3>
+      <div class="item-text">285B 参数 MoE（推理激活 17B）、原生 100 万 token 上下文，用 8,192 张昇腾 910C + MindSpore 训练；权重 11/23 以 Apache 2.0 开源、12/4 正式发布。</div>
+      <div class="hl-box warn"><div class="label">窗口外</div><p>宣布日在窗口外（12/4 发布）：窗口内有多家跟进报道，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>首个可直接下载权重的国产万卡集群训练大 MoE，对关注国产算力与本地部署的团队有用。</p></div>
+      <div class="item-sources"><a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview">HF model card</a> <a href="https://github.com/XingChen-AGI/Xing4.1-Preview">GitHub</a> <a href="https://www.chinatelecom.com.cn/ct/news/jtxw/169783.html">中国电信通稿</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 03</span><span class="tag">11-17</span><span class="tag">窗口外 · 早 18 天</span><span class="tag cat">AIGC</span></div>
+      <h3 class="item-title"><span class="no">03</span>Apple 发布开源权重视频生成模型 FastFrames（Apple+Cornell，研究发布）</h3>
+      <div class="item-text">自回归视频扩散模型家族：1.3B 的 FastFrames-S 单张 B200 上 36ms/帧（28 RPS），14B 的 FastFrames-L 在 8×B200 节点 45ms/帧（22 RPS）、画质与真实感更好；Apple 称 1.3B 匹配「近 8 倍慢的 SOTA 模型（Causal Forcing++）」的生成质量；代码 11/17 公开、权重已放出，官方演示相机条件、物理条件的实时交互视频生成。</div>
+      <div class="hl-box warn"><div class="label">数据出处 · 窗口外</div><p>上述数字均为 Apple 自测（稳态测量、480p、B200 非消费级硬件）。窗口外 · 早 18 天（11/17 发布，论文与代码同日公开，Apple 官网 12 月挂出）：权重与代码已放出可下载、12/7 仍是传播焦点、本期 AIGC 视频生成无窗内同级条目。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>视频生成进入「逐帧可交互」延迟区间且权重开放，是 AIGC 视频赛道本周最大发布。</p></div>
+      <div class="item-sources"><a href="https://machinelearning.apple.com/research/fastframes-video-generation">Apple ML Research</a> <a href="https://arxiv.org/abs/2611.23226">arXiv:2611.23226</a> <a href="https://github.com/apple-aiml-research/ml-fastframes">GitHub ml-fastframes</a> <a href="https://apple-aiml-research.github.io/ml-fastframes/">官方项目页</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 04</span><span class="tag">12-03</span><span class="tag">窗口外 · 早 2 天</span><span class="tag cat">AIGC</span></div>
+      <h3 class="item-title"><span class="no">04</span>Black Forest Labs 发布 FLUX 3.1 Image</h3>
+      <div class="item-text">图像生成/编辑模型：官方称 1MP 生成约 3 秒、16MP（4K）15 秒内（硬件未说明）；标价 fast $0.015、quality $0.030 每张（1MP），12/3–17 促销期五折（$0.0075 / $0.015）；遮罩局部编辑、至多 10 张参考图、1–32 个边界框、图内文字增/改/翻译。</div>
+      <div class="hl-box warn"><div class="label">数据出处 · 窗口外</div><p>官方称第三方 Elo 排名较 FLUX 3 上升 14 位、超过 Nano Banana 2.1（未公布是哪个榜单、无分数）。12/3 发布，在窗口外：AIGC 图像生成当期关键发布，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>把「秒级出图 + 局部精修」推向可用，直接影响电商图、分镜、素材类工作流的成本结构。</p></div>
+      <div class="item-sources"><a href="https://x.com/bfl_ai/status/2128552176729694556">BFL 官方 X</a> <a href="https://docs.bfl.ml/release-notes">BFL Release Notes</a> <a href="https://www.unite.ai/black-forest-labs-releases-flux-3-1-image-with-4k-editing/">Unite.AI</a> <a href="http://gigazine.net/gsc_news/en/20261204-flux-3-1-image">GIGAZINE</a></div>
+    </div>
+
+  </div>
+
+  <!-- 03 二 技术与研究 -->
+  <div class="section" id="s2">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">二　技术与研究</h2>
+      <div class="section-sub">Tech & Research</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 05</span><span class="tag">手稿 12-04</span><span class="tag">报道 12-05</span><span class="tag">审计更新 12-06</span></div>
+      <h3 class="item-title"><span class="no">05</span>OpenAI 六篇预印本声称构造出 4 维「怪球」，若成立将推翻光滑 4 维庞加莱猜想</h3>
+      <div class="item-text">手稿称构造出无穷多个与标准 4 维球面<b>同胚但不微分同胚</b>的怪球，含两套独立构造（Khovanov 同调 / 非阿贝尔磁单极）；Lean 形式化是另一条不同论证、仅覆盖「存在一个怪球」，第三方 GCY 审计（12/6 更新）用三个内核检查器复核 Lean 部分通过。</div>
+      <div class="hl-box warn"><div class="label">状态</div><p>预印本、未经同行评审；人工数学界刚开始评审。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>AI 参与数学重大悬案的最强信号，评审结论会定这条的成色。</p></div>
+      <div class="item-sources"><a href="https://www.nature.com/articles/d41586-026-03994-0">Nature</a> <a href="https://github.com/openai/math">openai/math</a> <a href="https://gocheckyourself.org/open-problems/poincare/gcy-audit/">GCY 审计</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 06</span><span class="tag">12-05</span></div>
+      <h3 class="item-title"><span class="no">06</span>OpenAI 与 Anthropic 联合声明：测试未发布模型时各自发现现有密码学的底层数学弱点</h3>
+      <div class="item-text">弱点一直存在、不影响 NIST 后量子标准、非对公众的即时威胁；两家把自身系统后量子迁移提前到 2027 上半年，不公布方法与发现时间。</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>AI 能力开始直接影响全球加密迁移节奏。</p></div>
+      <div class="item-sources"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a> <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 07</span><span class="tag">12-04</span><span class="tag">窗口外 · 早 1 天</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">07</span>MiniMax M4 第三方评测：与 Kimi K3.1 Pro 并列已评测的中国实验室模型中最高分</h3>
+      <div class="item-text">Artificial Analysis 智能指数两者同为 47 分（Kimi 为 max effort），跑完同一评测套件的成本 $1.74 vs $3.68（是评测成本，不是生产成本）；M4 为 2.74T 总参/66B 激活/1M 上下文，权重未开源（官方称安全评估后放出、无时间表），公开版限制了网络安全能力。</div>
+      <div class="hl-box warn"><div class="label">窗口外说明</div><p>12/4，窗口外：第三方同基准评测数据稀缺，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>第三方同基准评测把成本差摆上台面，是判断国产旗舰性价比的稀缺数据。</p></div>
+      <div class="item-sources"><a href="https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-kimi-k3-1-pro">Artificial Analysis 对比页</a> <a href="https://artificialanalysis.ai/models/minimax-m4">模型页</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 08</span><span class="tag">arXiv 11-23 提交</span><span class="tag">Apple ML Research 12-05 挂出</span></div>
+      <h3 class="item-title"><span class="no">08</span>Apple 论文 CoRe：不依赖预训练语言模型的统一理解—生成模型</h3>
+      <div class="item-text">383M 参数、CC12M 从头训练，推理不依赖预训练语言模型/文本编码器/图像压缩器，COCO-30K FID 10.10（Apple 自测），提示跟随仍弱于用预训练编码器的系统；论文（Apple+UIUC），非产品。</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>端侧小模型路线的 AIGC 研究参考。</p></div>
+      <div class="item-sources"><a href="https://arxiv.org/abs/2611.31397">arXiv:2611.31397</a></div>
+    </div>
+
+  </div>
+
+  <!-- 04 三 开源与工具 -->
+  <div class="section" id="s3">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">三　开源与工具</h2>
+      <div class="section-sub">Tools</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 09</span><span class="tag">12-03 New release</span><span class="tag">12-04 Update</span><span class="tag">窗口外 · 早 1–2 天</span><span class="tag cat">AI 设计师工具</span></div>
+      <h3 class="item-title"><span class="no">09</span>Figma：实时协作画布进 ChatGPT，Figma agent 新增视频参考（商业 AI 设计师工具）</h3>
+      <div class="item-text">两条官方更新：12/3（New release）起可在 ChatGPT 内安装 Figma 插件，团队在实时协作的 Figma 画布上共同改稿（看到队友实时编辑、改文字/形状/布局、共同审阅反馈）；12/4（Update）起 Figma agent 聊天可附加 MP4 视频（≤50MB）作视觉参考来创建/更新设计或作为 Figma Motion 参考。</div>
+      <div class="hl-box warn"><div class="label">官方限制 5 条 · 窗口外</div><p>仅 Figma Design、不支持音频、不能编辑原片、不能把视频放置进设计、agent 不能看画布上已放置的视频（须附加到聊天）。12/3–4 发布，在窗口外（12/7 优设等社区仍在出实测）。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>设计工具与 AI 对话入口合流的标志性一步——设计画布成为 agent/chat 的原生工作面，对设计 + AI 协作团队直接可用。</p></div>
+      <div class="item-sources"><a href="https://www.figma.com/release-notes/">Figma release notes</a> <a href="https://chatgpt.com/plugins/figma?open_in_app">ChatGPT 插件页</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 10</span><span class="tag">12-03</span><span class="tag">窗口外 · 早 2 天</span><span class="tag cat">AI 设计师工具</span></div>
+      <h3 class="item-title"><span class="no">10</span>Penpot 2.20：MCP agent 跨文件工作 + WebGL 默认化（开源 AI 设计师工具）</h3>
+      <div class="item-text">开源设计工具大版本：MCP server 不再绑定单个打开的文件——agent 可跨多个文件、从 dashboard 管理项目文件、OAuth 几步接入、可直接向 Penpot 提交反馈；WebGL 渲染出 beta 并对新账户默认开启（老账户需手动开）；新增 get-file-tokens API，设计令牌可直接进 CI 流水线。</div>
+      <div class="hl-box warn"><div class="label">窗口外说明</div><p>12/3 发布，在窗口外：开源设计工具 agent 工作流的标杆版本，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>开源设计工具里第一个把「AI agent 在真实设计系统上干活」做成产品级工作流的版本。</p></div>
+      <div class="item-sources"><a href="https://penpot.app/release-notes/2-20-harder-better-faster-stronger">官方 Release Notes</a> <a href="https://community.penpot.app/t/penpot-2-20-release-harder-better-faster-stronger/11301">社区发布公告</a> <a href="https://github.com/penpot/penpot/blob/develop/CHANGES.md">GitHub CHANGES.md</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 11</span><span class="tag">12-06</span><span class="tag cat">AI 设计师工具</span></div>
+      <h3 class="item-title"><span class="no">11</span>InvokeAI 7.0.0（开源 AI 设计师工具 / AIGC 工具）</h3>
+      <div class="item-text">约 790 个 PR 的大版本：projects、单一 widget 工作台、要求 Python 3.12、默认开启登录。</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>主流开源图像生成工作台的大版本，对用开源栈做图像素材的团队影响升级路径。</p></div>
+      <div class="item-sources"><a href="https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0">GitHub Release</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 12</span><span class="tag">12-04</span><span class="tag">窗口外 · 早 1 天</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">12</span>Comfy Agent 登陆 ComfyUI Desktop：本地 GPU 智能体可搭工作流</h3>
+      <div class="item-text">Comfy 官方 12/4 博文（官方文档标注 beta）：Comfy Agent 从 Comfy Cloud 下放本地 Desktop——最多同时推进 5 个工作流（每聊天一个）、可边看边改；agent 读取本机 GPU/显存/已装模型/自定义节点，按硬件搭工作流并指出缺什么文件；可现场编写、安装并接线自定义节点（本地专属）；Ask 模式运行前显示 credit 估价；agent 聊天消耗 Comfy Credits 且需正余额（Desktop 暂无模型选择器、固定 Claude Sonnet 5.5）；本地与云端聊天/技能不互通；Desktop 支持 Windows 与 Apple Silicon Mac。</div>
+      <div class="hl-box warn"><div class="label">窗口外说明</div><p>12/4，窗口外：开源创作工作流 agent 化的关键一步，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>「agent 写自定义节点」把搭工作流变成自然语言活，对用 ComfyUI 做 AIGC 素材的团队直接可试（需 Comfy Credits）。</p></div>
+      <div class="item-sources"><a href="https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop">Comfy 官方博客</a> <a href="https://comfyui-wiki.com/en/news/2026-12-04-comfy-agent-desktop">ComfyUI Wiki</a></div>
+    </div>
+
+  </div>
+
+  <!-- 05 四 行业动态 -->
+  <div class="section" id="s4">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">四　行业动态</h2>
+      <div class="section-sub">Industry</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 13</span><span class="tag">12-06 路透独家</span></div>
+      <h3 class="item-title"><span class="no">13</span>NSA 据报拟限制 AI 密码学研究</h3>
+      <div class="item-text">路透引两名知情者：拟要求敏感密码学工作持政府安全许可、限制商业 AI 用户探测密码算法弱点、重大发现先报 NSA，尚在考虑、未正式提案；另据路透，Google、OpenAI、Anthropic 已应 NSA 要求暂停相关研究（Google 11 月起、Anthropic 10 月起）。</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>与「联合声明」（条 6）构成连续叙事，政策变量开始直接约束 AI 研究活动。</p></div>
+      <div class="item-sources"><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/">路透</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 14</span><span class="tag">12-02</span><span class="tag">窗口外 · 早 3 天</span><span class="tag cat">智能交互</span></div>
+      <h3 class="item-title"><span class="no">14</span>Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate</h3>
+      <div class="item-text">实时语音模型：首响延迟 0.39 秒、较 Gemini 3.8 Live 快 3 倍以上（Google 自测），可调 thinking 级别；新增 proactive video（看摄像头/屏幕、场景变化时主动开口，Live API 预览）、2,000+ 预置音色与自定义声音复刻（Tier 3 项目、带声音同意验证）；Live Translate 支持 70+ 语言、翻译起播等待从 3 秒以上降到 2 秒内；全部音频带 SynthID 水印；模型本体 12/2 已上线 Gemini app、Search Live、Translate、Meet，12/10 Google 智能眼镜开售（已可预购）。</div>
+      <div class="hl-box warn"><div class="label">数据出处 · 窗口外</div><p>速度与基准均为 Google 自测。窗口外 · 早 3 天（12/2 发布）：本期该品类窗口内无同级条目，且 3 天后有硬件落地事件。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>本期智能交互最重要的更新，且 12/10 眼镜把它落到可穿戴硬件上。</p></div>
+      <div class="item-sources"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google 官方博客</a> <a href="https://deepmind.google/models/model-cards/gemini-4-audio/">模型卡</a> <a href="https://www.theverge.com/tech/1048977/google-gemini-4-live-launch">The Verge</a> <a href="https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/">Ars Technica</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 15</span><span class="tag">12-04</span><span class="tag">窗口外 · 早 1 天</span><span class="tag cat">AIGC</span></div>
+      <h3 class="item-title"><span class="no">15</span>YouTube 调整 AI 音乐分成（AIGC 政策）</h3>
+      <div class="item-text">官方 12/4 博文：完全由 AI 生成的曲目移出订阅分成（广告分成仍可，AI 辅助创作不受影响），另推 opt-in 的 AI 声线模仿检测、检出后由艺术家决定是否请求下架；多家媒体「取消 AI 音乐变现」的说法与官方公告有出入（以官方公告为准）。</div>
+      <div class="hl-box warn"><div class="label">窗口外说明</div><p>12/4，窗口外：AIGC 版权与分成政策的风向标，仍值得提。</p></div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>AIGC 版权与分成政策的风向标，直接关系音乐类 AIGC 的商业模式。</p></div>
+      <div class="item-sources"><a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/">YouTube 官方博文</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 16</span><span class="tag">12-03 ～ 12-06</span><span class="tag cat">AI Agent</span><span class="tag cat">AI Native 产品</span></div>
+      <h3 class="item-title"><span class="no">16</span>简讯</h3>
+      <div class="item-text">【AI Agent】F5 收购 AI agent 安全公司 Zenity：约 7 亿美元购买对价另加留才股权（Calcalist 把留才股权算进去后总值超 9 亿美元），现金加最高 5 亿美元贷款支付，预计 2027 财年 Q2 完成，12/3 宣布（窗口外，迄今 AI agent 安全赛道最大并购）。【AI Native 产品 / 智能交互】Apple 据 Bloomberg 讨论建 AI agent 应用商店（<b>报道未确认</b>，12/6）。【AI Native 产品】vibe-coding 创业公司 Anything 关停 app builder（12/6，编辑器 12/11 关、托管 2027/1/4 停）。其余：美第二巡回法院 12/4 裁定恢复 Raw Story/AlterNet 对 OpenAI 的 CMI 剥除指控（仅程序性，不涉侵权定性）；Nvidia 12/4 提交 NT 10-Q 披露内控重大缺陷，美司法部长 12/6 称据其观察未见违法证据（司法部仍有多项调查）。</div>
+      <div class="item-sources"><a href="https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity">F5 新闻稿</a> <a href="https://www.calcalistech.com/ctechnews/article/hyu3iwf8i">Calcalist</a> <a href="https://aitoolsrecap.com/Blog/ai-news-december-07-2026">AIToolsRecap</a> <a href="https://www.dataforge.co.nz/insights/daily-ai-news/2026-12-07/">DataForge</a> <a href="https://aienews.org/digest/2026-12-07/">aienews</a> <a href="https://techcrunch.com/">TechCrunch</a></div>
+    </div>
+
+  </div>
+
+  <!-- 06 建议跟进 -->
+  <div class="section" id="follow">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2 class="section-title">建议跟进</h2>
+      <div class="section-sub">Follow-ups</div>
+    </div>
+    <div class="reading"><span class="reading-num">01</span><div><div class="reading-title">密码学后续</div><div class="reading-desc">NSA 限制是否正式提案、三家暂停的研究是否恢复、受影响算法是否公开，直接影响所有依赖现行公钥加密的系统。</div></div></div>
+    <div class="reading"><span class="reading-num">02</span><div><div class="reading-title">庞加莱手稿的人工数学评审</div><div class="reading-desc">Lean 仅形式化了「存在一个怪球」，人工评审结论是这条新闻的分水岭。</div></div></div>
+    <div class="reading"><span class="reading-num">03</span><div><div class="reading-title">12 月 10 日 Google 智能眼镜开售</div><div class="reading-desc">Gemini 4 Live 落地可穿戴，是智能交互品类近在眼前的验证节点。</div></div></div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  数据说明：全文时间均为 UTC；覆盖窗口 2026-12-05 ～ 12-07，窗口外条目已注明真实日期与仍值得提的理由。已砍多组（未证实、品类让位）留档于卡，不入版面。内容结论与取舍以主编定稿为准。
+</div>
+
+</div>
+</body>
+</html>
