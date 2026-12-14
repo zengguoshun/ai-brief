@@ -1,0 +1,6 @@
+# 本地工作产物（不入库）：截图、临时编辑文件、文档导出
+_shots/
+_tmp/
+_doc-template.*
+__pycache__/
+*.pyc
