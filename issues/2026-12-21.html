@@ -3,233 +3,373 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 新闻周报 2026-12-21（窗口 12-14 → 12-21）</title>
+<title>AI 简报 · 2026-12-21</title>
+<!--
+  视觉基准：12-07 定版（semireport 长排版），样式与 DOM 结构复用 2026-12-14 期
+  内容：2026-12-21 周报定稿原样（12 条目 4/2/3/3），含括号内口径说明；本版仅重排不改内容
+-->
 <style>
-  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
-  .bb { max-width: 760px; margin: 0 auto; padding: 20px 18px 26px; line-height: 1.7; font-size: 14px; }
-  .bb * { box-sizing: border-box; }
-  .bb h1, .bb h2, .bb h3, .bb h4, .bb p, .bb ul { margin: 0; }
-  .hdr { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; }
-  .kicker { color: var(--muted-foreground); font-size: 12px; letter-spacing: .12em; }
-  .hdr h1 { font-size: 21px; margin: 4px 0 6px; line-height: 1.35; }
-  .meta { color: var(--muted-foreground); font-size: 12.5px; }
-  .meta b { color: var(--foreground); }
-  .tagrow { margin-top: 8px; }
-  .tag { display: inline-block; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px; font-size: 11.5px; margin: 3px 6px 0 0; }
-  .tag.zero { color: var(--muted-foreground); }
-  .sec { margin: 20px 0 0; }
-  .sec-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; border-left: 4px solid var(--primary); padding-left: 10px; margin-bottom: 4px; }
-  .sec-h h2 { font-size: 16.5px; }
-  .sec-h .cnt { color: var(--muted-foreground); font-size: 12px; }
-  .sub { color: var(--muted-foreground); font-size: 12px; letter-spacing: .1em; margin: 10px 0 2px; }
-  .item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; margin: 8px 0; background: var(--muted); }
-  .ihead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .idx { flex: none; width: 21px; height: 21px; border-radius: 50%; background: var(--primary); color: var(--background); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-  .ihead h3 { font-size: 14.5px; line-height: 1.45; }
-  .date { flex: none; border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; font-size: 11px; color: var(--muted-foreground); background: var(--background); }
-  .txt { margin: 6px 0 0; font-size: 13.2px; }
-  .src { margin: 6px 0 0; font-size: 12px; }
-  .src a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--border); }
-  .src .sep { color: var(--muted-foreground); margin: 0 4px; }
-  .why { margin: 7px 0 0; border-left: 3px solid var(--primary); padding: 2px 0 2px 9px; font-size: 12.8px; }
-  .chartbox { border: 1px dashed var(--border); border-radius: 8px; padding: 10px 12px 8px; margin: 9px 0 2px; }
-  .chartbox .ct { font-size: 12.5px; font-weight: 700; }
-  .chartbox .cn { color: var(--muted-foreground); font-size: 11px; margin: 2px 0 6px; }
-  .chartbox .cwrap { height: 168px; }
-  .follow { border: 1px solid var(--primary); border-radius: 10px; padding: 12px 14px; margin-top: 20px; }
-  .follow h2 { font-size: 15px; margin-bottom: 6px; }
-  .follow ol { margin: 0; padding-left: 20px; }
-  .follow li { margin: 5px 0; font-size: 13px; }
-  .cut { margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--muted); }
-  .cut h2 { font-size: 14px; color: var(--muted-foreground); margin-bottom: 6px; }
-  .cut ol { margin: 0; padding-left: 20px; }
-  .cut li { margin: 6px 0; font-size: 12.3px; color: var(--muted-foreground); }
-  .cut li b { color: var(--foreground); }
-  .note { margin-top: 12px; color: var(--muted-foreground); font-size: 11.5px; }
-  .foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 11px; }
+
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+  :root{
+    --black:#141414; --dark:#1a1a1a; --body:#333333; --secondary:#5f5f5f; --tertiary:#6b6b6b;
+    --border:#e0e0e0; --light:#ececec; --bg:#fafaf8; --white:#ffffff;
+    --red:#c0392b; --red-bg:#fdf2f2; --tag-bg:#f5f5f3;
+    --font:'Noto Sans SC','HarmonyOS Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --mono:'JetBrains Mono','Menlo','Consolas',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font);color:var(--body);background:var(--white);line-height:1.8;font-size:15px}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;flex-wrap:nowrap}
+  .nav-brand{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--dark);white-space:nowrap}
+  .nav-right{font-family:var(--mono);font-size:14px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== COVER ZONE ===== */
+  .cover-zone{background:var(--white)}
+  .hero{max-width:760px;margin:0 auto;padding:80px 24px 40px}
+  .hero-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,56px);font-weight:700;color:var(--black);line-height:1.18;letter-spacing:-.02em;margin-bottom:26px}
+  .hero-subtitle{font-size:16px;font-weight:400;color:var(--secondary);line-height:1.85;border-left:2px solid var(--border);padding-left:20px;max-width:580px}
+  .hero-meta{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+  .hero-meta-item{font-family:var(--mono);font-size:12px;color:var(--tertiary);padding:5px 12px;background:var(--white);border:1px solid var(--light);border-radius:4px}
+
+  /* ===== TOC ===== */
+  .toc{max-width:760px;margin:0 auto;padding:0 24px 48px}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+  .toc-item{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--body);transition:background .12s}
+  .toc-item:hover{background:var(--tag-bg);text-decoration:none}
+  .toc-num{font-family:var(--mono);font-size:12px;color:var(--red)}
+  .toc-label{font-size:14px;font-weight:500}
+
+  /* ===== CONTENT ZONE ===== */
+  .content-zone{background:var(--bg);border-top:1px solid var(--border);padding-top:64px}
+  .content{max-width:760px;margin:0 auto;padding:0 24px}
+  .section{margin-bottom:64px}
+  .section-head{margin-bottom:28px}
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em;display:block;margin-bottom:4px}
+  .section-title{font-size:26px;font-weight:700;color:var(--black);line-height:1.25;margin-bottom:4px}
+  .section-sub{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ===== DIGEST（本期要点） ===== */
+  .digest{list-style:none}
+  .digest li{padding:16px 0;border-bottom:1px solid var(--light);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .digest-num{font-family:var(--mono);font-size:12px;color:var(--white);background:var(--dark);padding:2px 8px;border-radius:3px;flex-shrink:0}
+  .digest-text{font-size:15px;color:var(--dark);font-weight:500;line-height:1.75;flex:1 1 260px}
+  .digest-text b{font-weight:700}
+  .digest-ref{font-family:var(--mono);font-size:12px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== ITEMS（条目） ===== */
+  .item{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--light)}
+  .item:last-child{border-bottom:none}
+  .item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--secondary);background:var(--tag-bg);padding:2px 9px;border-radius:3px}
+  .tag.cat{color:var(--red);background:var(--red-bg)}
+  .item-title{font-size:18px;font-weight:700;color:var(--dark);line-height:1.45;margin-bottom:8px}
+  .item-title .no{font-family:var(--mono);color:var(--red);margin-right:10px;font-size:15px}
+  .item-text{font-size:15px;color:var(--body);line-height:1.85}
+  .item-text b{color:var(--dark)}
+  .hl-box{padding:14px 18px;margin:14px 0;border-radius:0 6px 6px 0}
+  .hl-box .label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .hl-box p{font-size:14px;line-height:1.8}
+  .hl-box.warn{background:linear-gradient(90deg,#fdf8f7,transparent);border-left:3px solid var(--red)}
+  .hl-box.warn .label{color:var(--red)}
+  .hl-box.warn p{color:var(--body)}
+  .hl-box.why{background:var(--tag-bg);border-left:3px solid var(--black)}
+  .hl-box.why .label{color:var(--tertiary)}
+  .hl-box.why p{color:var(--dark)}
+  .item-sources{margin-top:10px}
+  .item-sources a{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-decoration:none;border-bottom:1px dotted var(--border);margin-right:12px;transition:color .12s,border-color .12s}
+  .item-sources a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+  /* ===== READING（建议跟进） ===== */
+  .reading{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--light)}
+  .reading:last-child{border-bottom:none}
+  .reading-num{font-family:var(--mono);font-size:22px;color:var(--secondary);line-height:1;padding-top:4px}
+  .reading-title{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px}
+  .reading-desc{font-size:14px;color:var(--secondary);line-height:1.8}
+
+  /* ===== FOOTER ===== */
+  .site-footer{max-width:760px;margin:48px auto 0;padding:24px 24px 56px;border-top:1px solid var(--border);font-family:var(--font);font-size:14px;color:var(--tertiary);line-height:1.9}
+
+  /* ===== MOBILE ===== */
+  @media (max-width:720px){
+    body{font-size:14.5px}
+    .nav-inner{padding:0 16px;height:52px}
+    .nav-brand{font-size:12px;letter-spacing:.08em}
+    .nav-right{font-size:14px}
+    .hero{padding:44px 20px 32px}
+    .hero-label{margin-bottom:14px}
+    .hero h1{margin-bottom:20px}
+    .hero-subtitle{font-size:14.5px;padding-left:14px}
+    .hero-meta{margin-top:22px;gap:8px}
+    .toc{padding:0 0 32px}
+    .toc-grid{display:flex;flex-wrap:nowrap;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+    .toc-grid::-webkit-scrollbar{display:none}
+    .toc-item{flex-shrink:0;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;background:var(--white);border:1px solid var(--light);border-radius:10px;min-width:110px}
+    .toc-item:hover{background:var(--white)}
+    .toc-label{white-space:nowrap}
+    .content-zone{padding-top:40px}
+    .content{padding:0 20px}
+    .section{margin-bottom:48px}
+    .section-title{font-size:22px}
+    .digest li{padding:14px 0;gap:8px}
+    .digest-text{flex-basis:100%;margin-top:4px}
+    .item-title{font-size:17px}
+    .item-text{font-size:14.5px}
+    .hl-box{padding:12px 14px;margin:12px 0}
+    .hl-box p{font-size:14px}
+    .reading{gap:12px;padding:18px 0}
+    .reading-title{font-size:15px}
+    .reading-desc{font-size:14px}
+    .site-footer{padding:24px 20px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+
+  /* ===== BENCH CHART (CSS bars, 定版黑白灰＋红点缀) ===== */
+  .bench{margin:12px 0 4px;border:1px solid var(--border);border-radius:8px;padding:12px 14px 10px;background:var(--white)}
+  .bench-title{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--dark);letter-spacing:.04em}
+  .bench-note{font-family:var(--mono);font-size:11px;color:var(--tertiary);margin:3px 0 12px;line-height:1.75}
+  .bench-row{margin:10px 0}
+  .bench-label{font-family:var(--mono);font-size:11.5px;color:var(--secondary);margin-bottom:5px}
+  .bench-bar{display:flex;align-items:center;gap:8px;margin:3px 0}
+  .bench-bar .name{font-family:var(--mono);font-size:10.5px;color:var(--tertiary);width:120px;flex:none;text-align:right}
+  .bench-bar .track{flex:1}
+  .bench-bar .fill{height:12px;border-radius:2px;background:#c9c9c9}
+  .bench-bar .fill.me{background:var(--red)}
+  .bench-bar .val{font-family:var(--mono);font-size:11px;color:var(--body);width:42px;flex:none}
+  .bench-legend{margin-top:10px;display:flex;gap:16px;font-family:var(--mono);font-size:10.5px;color:var(--tertiary)}
+  .bench-legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
 </style>
 </head>
 <body>
-<div class="bb">
 
-  <div class="hdr">
-    <div class="kicker">AI 情报小队 · 每周 AI 新闻简报</div>
-    <h1>AI 新闻周报 · 2026-12-21</h1>
-    <div class="meta">窗口 <b>2026-12-14 → 12-21</b>（周报口径，上期 12-14 出刊以来）｜全稿 <b>12 条</b> · 四块 · 每块最多 4 条｜未证实与存疑内容未上版面</div>
-    <div class="tagrow">
-      <span class="tag">大模型 3</span><span class="tag">智能交互 1</span><span class="tag">AI Agent 2</span><span class="tag">AIGC 2</span><span class="tag zero">AI 设计师工具 0</span><span class="tag">数据基建 1</span><span class="tag">其余为跨类条目</span>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">AI 简报</div>
+    <div class="nav-right">12-14 ～ 12-21（UTC）</div>
+  </div>
+</nav>
+
+<div class="cover-zone">
+
+  <div class="hero">
+    <div class="hero-label">Briefing</div>
+    <h1>AI 简报<br>2026-12-21</h1>
+    <div class="hero-subtitle">本期 12 条情报，一眼看清什么值得动手；全文经事实核查，数据出处与口径随文标注。</div>
+    <div class="hero-meta">
+      <span class="hero-meta-item">2026-12-21</span>
+      <span class="hero-meta-item">覆盖 12-14 ～ 12-21（UTC）</span>
+      <span class="hero-meta-item">12 Items</span>
     </div>
   </div>
 
-  <div class="sec">
-    <div class="sec-h"><h2>一、重大发布与模型更新</h2><span class="cnt">4 条</span></div>
-    <div class="sub">大模型</div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">1</span><h3>Google 发布 Gemini Helium</h3><span class="date">12-18</span></div>
-      <p class="txt">Google 把效率档模型独立成 Helium 系列，官方自测在默认思考档下比 Gemini Hydrogen 少用 40%+ 输出 token（同智能分对比，省的是 token 单量不是单价）、medium 思考档实时编码成本降 20–30%（单价未降），API 恢复 minimal 思考档（五档 minimal→xhigh，Hydrogen 仅四档），定价 $1.50/M 输入、$7.50/M 输出与 Hydrogen 同价</p>
-      <p class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">官方博客</a><span class="sep">｜</span><a href="https://deepmind.google/models/model-cards/gemini-helium/">模型卡</a></p>
-      <p class="why">对做 agent 高频调用的团队直接相关：成本与路由结构会随效率档系列化改变。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">2</span><h3>Meta 发布 Muse Glimmer 1.5</h3><span class="date">12-18</span></div>
-      <p class="txt">Glimmer 1.0（8-10 发布）的本周更新：30B 稠密多模态（精确 ~29.6B，含 ~1.8B 视觉编码器）开放权重（Apache 2.0），1.5 新增视频输入（文本/图像/视频）、1M 上下文，官方称 32GB 内存的 Mac/PC 可跑（口径：NVFP4 权重 + 4-bit KV 量化下 1M 上下文，约 21.8 GiB）</p>
-      <p class="src"><a href="https://research.meta.ai/blog/muse-glimmer-1-5">官方博客</a><span class="sep">｜</span><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4">HuggingFace</a></p>
-      <p class="why">对想低成本自测本地 agent 与编码的团队：本地可用性上台阶，不必全走云端。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">3</span><h3>Prime Intellect 发布 INTELLECT-4</h3><span class="date">12-18</span></div>
-      <p class="txt">284B MoE（混合专家，激活 13B）开放权重、1M 上下文，以 DeepSeek-V4-Flash 为底座自建数据生成/SFT/异步 RL 完成全栈后训练，定位长程 agent 任务；官方基准套件平均分 54.3% 对 Inkling 2 Small 54.0%（领先 0.3 分），系自跑自评、每项取公布或自测的较高者，个别基准反而落后（DeepSWE 58.0 对 72.1、Terminal-Bench 2.1 81.0 对 84.3）</p>
-      <div class="chartbox">
-        <div class="ct">INTELLECT-4 官方自评基准对比（对 Inkling 2 Small）</div>
-        <div class="cn">单位：基准得分（%）｜评测快照：2026-12-18 官方发布自评（自跑自评、每项取公布或自测的较高者）｜数据来源：Prime Intellect 官方博客</div>
-        <div class="cwrap"><canvas id="benchChart"></canvas></div>
-      </div>
-      <p class="src"><a href="https://www.primeintellect.ai/blog/intellect-4">官方博客</a><span class="sep">｜</span><a href="https://huggingface.co/PrimeIntellect/INTELLECT-4">HuggingFace</a></p>
-      <p class="why">对找开源权重长程 agent 选项的团队：小激活参数路线的新选项；领先幅度小且系自评，进工具链前需第三方复测。</p>
-    </div>
-
-    <div class="sub">智能交互</div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">4</span><h3>OpenAI 上线 GPT-Live-1.2</h3><span class="date">12-18</span></div>
-      <p class="txt">全双工（full-duplex）语音模型加入实时视频与屏幕共享，成为 ChatGPT/Codex 中 Plus/Pro/Business/Enterprise 的默认语音模型（Codex/dot 同款）；新音色按平台分列——ChatGPT 端新增 15 个（合计 41 个、11 种语言）、API 端新增 10 个（合计 40 个）</p>
-      <p class="src"><a href="https://openai.com/index/introducing-gpt-live-1-2/">官方公告</a><span class="sep">｜</span><a href="https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661">官方社区帖</a></p>
-      <p class="why">对 ChatGPT 企业用户与做语音交互的团队：语音助手进入「边看边说」的实时多模态形态。</p>
+  <div class="toc">
+    <div class="toc-grid">
+      <a class="toc-item" href="#digest"><span class="toc-num">01</span><span class="toc-label">本期要点</span></a>
+      <a class="toc-item" href="#s1"><span class="toc-num">02</span><span class="toc-label">重大发布与模型更新</span></a>
+      <a class="toc-item" href="#s2"><span class="toc-num">03</span><span class="toc-label">技术与研究</span></a>
+      <a class="toc-item" href="#s3"><span class="toc-num">04</span><span class="toc-label">开源与工具</span></a>
+      <a class="toc-item" href="#s4"><span class="toc-num">05</span><span class="toc-label">行业动态</span></a>
+      <a class="toc-item" href="#follow"><span class="toc-num">06</span><span class="toc-label">建议跟进</span></a>
     </div>
   </div>
-
-  <div class="sec">
-    <div class="sec-h"><h2>二、技术与研究</h2><span class="cnt">2 条</span></div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">5</span><h3>Anthropic 开放 Claude Conjectures 并配套最多 1 亿美元资助</h3><span class="date">12-17，12-18 更新</span></div>
-      <p class="txt">Claude agents 扫描公开基因组数据提出数百条未经验证的生物学猜想并公开（原始候选数万、人工筛至数百），资助口径为每项目 $120,000 现金（含最多 $20,000 间接成本）另加 $100,000 Claude 额度、总额最多 1 亿美元，官方称已有 4 条初步佐证（自家实验室 preprint、未同行评审）</p>
-      <p class="src"><a href="https://www.anthropic.com/conjectures">官方页</a><span class="sep">｜</span><a href="https://aibusinessweekly.net/p/anthropic-claude-conjectures-biology-grants">报道 1</a><span class="sep">｜</span><a href="https://www.sanctity.ai/signal/anthropic-claude-conjectures-e160">报道 2</a></p>
-      <p class="why">对有实验条件的生物学团队：新增一条「AI 提出假设、人来验证」的申请渠道。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">6</span><h3>GP-Tc 模型预测新材料超导温度，实验室合成实测吻合</h3><span class="date">12-16 报道</span></div>
-      <p class="txt">Cornell 博后 Omri Lesser、Aaditya Panigrahi 团队与 MIT 博后 Natalie Maus、UPenn 的 Jacob Gardner 训练的统计模型 GP-Tc 预测 PtPb₃Bi 在 2.93K 超导，实验室合成实测 2.98K（误差 0.05K），论文发表于 Nature Materials（本周为期刊发表，arXiv 预印本 2510.07373 于 2025-10 已挂出）</p>
-      <p class="src"><a href="https://www.nature.com/articles/s41563-026-02819-9">Nature Materials 论文</a><span class="sep">｜</span><a href="https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors">Cornell Chronicle</a><span class="sep">｜</span><a href="https://www.miragenews.com/chemical-clue-guides-ai-to-new-superconductor-1795627/">报道</a></p>
-      <p class="why">对做材料计算的团队：「预测—合成—测量」闭环跑通的具体案例。</p>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h"><h2>三、开源与工具</h2><span class="cnt">3 条</span></div>
-    <div class="sub">AIGC</div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">7</span><h3>阿里发布 Qwen-Image-2.1</h3><span class="date">12-14</span></div>
-      <p class="txt">7B Causal-MMDiT + Qwen3-VL-8B 的统一多模态扩散模型，单模型覆盖文生图、单/多图编辑与含透明通道的 RGBA 输出，开放权重；官方称 1024×1024 生成、8 张参考图条件下提速 6.7 倍（250.3s→37.4s，对比对象是自家 full-attention 基线），LMArena 开源榜第一（总榜第 16/17 名）</p>
-      <p class="src"><a href="https://qwen.ai/blog?id=qwen-image-2.1">官方博客</a><span class="sep">｜</span><a href="https://af.net/realtime/alibaba-releases-qwen-image-2-1-with-6-70x-speedup-and-leads-lmarena-open-rankings/">报道</a></p>
-      <p class="why">对设计产线：开源图像模型补齐「编辑 + 透明输出」能力，可直接用。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">8</span><h3>Fish Audio 发布 Realtime1-Mini</h3><span class="date">12-14</span></div>
-      <p class="txt">35B 总参/3B 激活的全双工语音 agent 模型，开放权重（官方自称 open weights，非 OSI 开源），许可为 Fish Audio Community License v1.1、年收入 50 万美元以下免费商用</p>
-      <p class="src"><a href="https://fish.audio/blog/fish-audio-realtime1-mini/">官方博客</a><span class="sep">｜</span><a href="https://huggingface.co/fishaudio/realtime1-mini-thinker">HuggingFace</a></p>
-      <p class="why">对本地/私有化语音 agent 场景：新增开放权重选项，商用授权按年收入门槛划分。</p>
-    </div>
-
-    <div class="sub">AI Agent 工具</div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">9</span><h3>Google 开源 CEL Skills</h3><span class="date">12-16</span></div>
-      <p class="txt">让 AI agent 编写、测试、调试、优化 CEL（Common Expression Language，策略与规则表达式语言）表达式的四组技能（cel-authoring/cel-debugging/cel-testing/cel-optimize，含 SKILL.md + cel-expr + cel-verifier）</p>
-      <p class="src"><a href="https://opensource.googleblog.com/2026/12/">Google 开源博客</a></p>
-      <p class="why">对用 agent 写规则/策略表达式的团队：工具链补充。</p>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h"><h2>四、行业动态</h2><span class="cnt">3 条</span></div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">10</span><h3>Replit 收购开源 AI 编码智能体 Cline</h3><span class="date">12-16</span></div>
-      <p class="txt">Replit 第四笔且最大的一笔收购，Cline 团队整体并入，代码保持 Apache 2.0，托管 credits 与 ClinePass 用到 2027-01-15；Replit 称仅靠 agent harness（智能体运行框架）改进就把某开源模型的 Terminal-Bench 2.1 成绩从 77.5% 提到 88.8%（自家内测、只改 harness，模型未点名）</p>
-      <p class="src"><a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html">Replit 新闻稿</a><span class="sep">｜</span><a href="https://cline.bot/announcement">Cline 公告</a></p>
-      <p class="why">对用 agent 编码工具的团队：开源 agent 被平台收购后的「开源承诺 vs 商业收口」走向是观察点。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">11</span><h3>ClickHouse 完成 5 亿美元 E 轮</h3><span class="date">12-14</span></div>
-      <p class="txt">Goldman Sachs Alternatives 领投，Palo Alto Networks 董事长兼 CEO Nikesh Arora 加入董事会，瞄 2028 IPO；估值按公司口径 $25B（Bloomberg 另按含已募资金口径报 $25.5B，两说并存）</p>
-      <p class="src"><a href="https://clickhouse.com/blog/clickhouse-raises-500-million-series-e">官方</a><span class="sep">｜</span><a href="https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/">TechCrunch</a><span class="sep">｜</span><a href="https://www.bloomberg.com/news/articles/2026-12-14/clickhouse-lands-500-million-eyes-2028-ipo">Bloomberg</a></p>
-      <p class="why">对关注数据基建与 AI infra 的读者：agentic AI 的实时数据需求正在推高该类公司估值。</p>
-    </div>
-
-    <div class="item">
-      <div class="ihead"><span class="idx">12</span><h3>PixVerse 发布 V7</h3><span class="date">12-14，部分报道为 12-15</span></div>
-      <p class="txt">单次生成最长 60 秒连续视频（60 秒模式为 beta）、2K、原生音频、40 镜头、0.1 秒级时序控制；厂商引述 Artificial Analysis 人类偏好投票称含音频文生视频首发第一、图生视频并列第一（Elo 1209、5,755 票，投票排名随票数变动）</p>
-      <p class="src"><a href="https://www.businesswire.com/news/home/20261214033128/en/">新闻稿</a><span class="sep">｜</span><a href="https://af.net/realtime/pixverse-unveils-v7-video-model-generating-60-second-clips-at-2k/">报道</a></p>
-      <p class="why">对视频生成用户：长视频生成从「片段拼接」走向单次连续生成。</p>
-    </div>
-  </div>
-
-  <div class="follow">
-    <h2>建议跟进（3 条）</h2>
-    <ol>
-      <li><b>本地跑一跑 Muse Glimmer 1.5</b>：Apache 2.0、32GB 内存可跑（4-bit KV 量化口径），能低成本评测本地 agent 与编码表现。</li>
-      <li><b>等 INTELLECT-4 第三方评测再决定是否进工具链</b>：官方领先 0.3 分系自评且个别基准落后，社区复测结果更可信。</li>
-      <li><b>跟踪 Claude Conjectures 的验证结果</b>：4 条「初步佐证」仍是自家 preprint、未同行评审，能否复现是关键。</li>
-    </ol>
-  </div>
-
-  <div class="cut">
-    <h2>附：已砍清单（不上版面的原因，供追溯）</h2>
-    <ol>
-      <li><b>DeepSeek V4.1-Flash-1214（12-14）</b>——第一块 5 条对 4 条上限，砍信息量最薄的增量更新（「超过 V4-Pro」为自家报告自测、「价格不变」无官方原文、价格数字仅聚合站口径）。</li>
-      <li><b>「12-16 三组 Nature 报接近 270K 超导转变」</b>——未证实（仅社交平台转述），且表述夸大（高压 187–272 GPa、零电阻最高约 236K，与「接近 270K 超导」差距明显）。</li>
-      <li><b>Anthropic–五角大楼对峙</b>——窗口内无新进展（稿中引文均落在 2–4 月），「本周截止日将至」与记录不符（180 天移除期限 9 月初已到期）；2-27 停用令、9-25 D.C. 巡回 2:1 维持排除可溯，下期窗口内有新进展再报。</li>
-      <li><b>另删/另改的说法</b>（不成条，仅删改表述）：INTELLECT-4 的「MIT 许可」「day-0 vLLM 支持」无官方文字，删；DeepSeek 的「价格不变」与具体价格数字口径不一，删；Claude Conjectures「单项目最高约 12 万美元」按官方口径改为「$120k 现金（含 ≤$20k 间接）+ $100k Claude 额度」；GP-Tc 发表处由 Nature 改为 Nature Materials；Qwen「LMArena 第一」限定为「开源榜第一」；Fish Audio「开源」限定为「开放权重」。</li>
-    </ol>
-    <div class="note">说明：本期 AI 设计师工具类无带日期的可靠新发布，按规范不硬凑；六类关注品类归入四块、不单开板块。</div>
-  </div>
-
-  <div class="foot">数据与口径按 2026-12-21 定稿原样呈现（含括号内口径说明），均经事实核查锁定；来源见各条链接。窗口 2026-12-14 → 12-21。</div>
 
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-(function () {
-  var css = getComputedStyle(document.documentElement);
-  var c1 = (css.getPropertyValue('--chart-1') || '').trim() || '#4e79a7';
-  var c2 = (css.getPropertyValue('--chart-2') || '').trim() || '#bab0ac';
-  var fg = (css.getPropertyValue('--muted-foreground') || '').trim() || '#666';
-  var bd = (css.getPropertyValue('--border') || '').trim() || '#ccc';
-  var el = document.getElementById('benchChart');
-  if (!el || typeof Chart === 'undefined') { return; }
-  Chart.defaults.color = fg;
-  new Chart(el, {
-    type: 'bar',
-    data: {
-      labels: ['官方套件平均分', 'DeepSWE', 'Terminal-Bench 2.1'],
-      datasets: [
-        { label: 'INTELLECT-4', data: [54.3, 58.0, 81.0], backgroundColor: c1 },
-        { label: 'Inkling 2 Small', data: [54.0, 72.1, 84.3], backgroundColor: c2 }
-      ]
-    },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        x: { beginAtZero: true, max: 100, title: { display: true, text: '基准得分（%）' }, grid: { color: bd } },
-        y: { grid: { display: false } }
-      },
-      plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 12 } },
-        tooltip: { callbacks: { label: function (ctx) { return ctx.dataset.label + '：' + ctx.parsed.x + '%'; } } }
-      }
-    }
-  });
-})();
-</script>
+
+<div class="content-zone">
+<div class="content">
+
+  <!-- 01 本期要点 -->
+  <div class="section" id="digest">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">本期要点</h2>
+      <div class="section-sub">Digest</div>
+    </div>
+    <ul class="digest">
+      <li><span class="digest-num">01</span><span class="digest-text"><b>Gemini Helium</b>——对做 agent 高频调用的团队直接相关：成本与路由结构会随效率档系列化改变。</span><span class="digest-ref">条 1</span></li>
+      <li><span class="digest-num">02</span><span class="digest-text"><b>Muse Glimmer 1.5</b>——对想低成本自测本地 agent 与编码的团队：本地可用性上台阶，不必全走云端。</span><span class="digest-ref">条 2</span></li>
+      <li><span class="digest-num">03</span><span class="digest-text"><b>INTELLECT-4</b>——对找开源权重长程 agent 选项的团队：小激活参数路线的新选项；领先幅度小且系自评，进工具链前需第三方复测。</span><span class="digest-ref">条 3</span></li>
+      <li><span class="digest-num">04</span><span class="digest-text"><b>Claude Conjectures</b>——对有实验条件的生物学团队：新增一条「AI 提出假设、人来验证」的申请渠道。</span><span class="digest-ref">条 5</span></li>
+      <li><span class="digest-num">05</span><span class="digest-text"><b>Qwen-Image-2.1</b>——对设计产线：开源图像模型补齐「编辑 + 透明输出」能力，可直接用。</span><span class="digest-ref">条 7</span></li>
+    </ul>
+  </div>
+
+  <!-- 02 一 重大发布与模型更新 -->
+  <div class="section" id="s1">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">一　重大发布与模型更新</h2>
+      <div class="section-sub">Releases &amp; Model Updates</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 01</span><span class="tag">12-18</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">01</span>Google 发布 Gemini Helium</h3>
+      <div class="item-text">Google 把效率档模型独立成 Helium 系列，官方自测在默认思考档下比 Gemini Hydrogen 少用 40%+ 输出 token（同智能分对比，省的是 token 单量不是单价）、medium 思考档实时编码成本降 20–30%（单价未降），API 恢复 minimal 思考档（五档 minimal→xhigh，Hydrogen 仅四档），定价 $1.50/M 输入、$7.50/M 输出与 Hydrogen 同价</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对做 agent 高频调用的团队直接相关：成本与路由结构会随效率档系列化改变。</p></div>
+      <div class="item-sources"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">官方博客</a> <a href="https://deepmind.google/models/model-cards/gemini-helium/">模型卡</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 02</span><span class="tag">12-18</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">02</span>Meta 发布 Muse Glimmer 1.5</h3>
+      <div class="item-text">Glimmer 1.0（8-10 发布）的本周更新：30B 稠密多模态（精确 ~29.6B，含 ~1.8B 视觉编码器）开放权重（Apache 2.0），1.5 新增视频输入（文本/图像/视频）、1M 上下文，官方称 32GB 内存的 Mac/PC 可跑（口径：NVFP4 权重 + 4-bit KV 量化下 1M 上下文，约 21.8 GiB）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对想低成本自测本地 agent 与编码的团队：本地可用性上台阶，不必全走云端。</p></div>
+      <div class="item-sources"><a href="https://research.meta.ai/blog/muse-glimmer-1-5">官方博客</a> <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4">HuggingFace</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 03</span><span class="tag">12-18</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">03</span>Prime Intellect 发布 INTELLECT-4</h3>
+      <div class="item-text">284B MoE（混合专家，激活 13B）开放权重、1M 上下文，以 DeepSeek-V4-Flash 为底座自建数据生成/SFT/异步 RL 完成全栈后训练，定位长程 agent 任务；官方基准套件平均分 54.3% 对 Inkling 2 Small 54.0%（领先 0.3 分），系自跑自评、每项取公布或自测的较高者，个别基准反而落后（DeepSWE 58.0 对 72.1、Terminal-Bench 2.1 81.0 对 84.3）</div>
+    <div class="bench">
+      <div class="bench-title">INTELLECT-4 官方自评基准对比（对 Inkling 2 Small）</div>
+      <div class="bench-note">单位：基准得分（%）｜评测快照：2026-12-18 官方发布自评（自跑自评、每项取公布或自测的较高者）｜数据来源：Prime Intellect 官方博客</div>
+      <div class="bench-row">
+        <div class="bench-label">官方套件平均分</div>
+        <div class="bench-bar"><span class="name">INTELLECT-4</span><span class="track"><span class="fill me" style="width:44.5%"></span></span><span class="val">54.3</span></div>
+        <div class="bench-bar"><span class="name">Inkling 2 Small</span><span class="track"><span class="fill" style="width:44.3%"></span></span><span class="val">54.0</span></div>
+      </div>
+      <div class="bench-row">
+        <div class="bench-label">DeepSWE</div>
+        <div class="bench-bar"><span class="name">INTELLECT-4</span><span class="track"><span class="fill me" style="width:47.6%"></span></span><span class="val">58.0</span></div>
+        <div class="bench-bar"><span class="name">Inkling 2 Small</span><span class="track"><span class="fill" style="width:59.1%"></span></span><span class="val">72.1</span></div>
+      </div>
+      <div class="bench-row">
+        <div class="bench-label">Terminal-Bench 2.1</div>
+        <div class="bench-bar"><span class="name">INTELLECT-4</span><span class="track"><span class="fill me" style="width:66.4%"></span></span><span class="val">81.0</span></div>
+        <div class="bench-bar"><span class="name">Inkling 2 Small</span><span class="track"><span class="fill" style="width:69.1%"></span></span><span class="val">84.3</span></div>
+      </div>
+      <div class="bench-legend"><span><span class="sw" style="background:var(--red)"></span>INTELLECT-4</span><span><span class="sw" style="background:#c9c9c9"></span>Inkling 2 Small</span></div>
+    </div>      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对找开源权重长程 agent 选项的团队：小激活参数路线的新选项；领先幅度小且系自评，进工具链前需第三方复测。</p></div>
+      <div class="item-sources"><a href="https://www.primeintellect.ai/blog/intellect-4">官方博客</a> <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4">HuggingFace</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 04</span><span class="tag">12-18</span><span class="tag cat">智能交互</span></div>
+      <h3 class="item-title"><span class="no">04</span>OpenAI 上线 GPT-Live-1.2</h3>
+      <div class="item-text">全双工（full-duplex）语音模型加入实时视频与屏幕共享，成为 ChatGPT/Codex 中 Plus/Pro/Business/Enterprise 的默认语音模型（Codex/dot 同款）；新音色按平台分列——ChatGPT 端新增 15 个（合计 41 个、11 种语言）、API 端新增 10 个（合计 40 个）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对 ChatGPT 企业用户与做语音交互的团队：语音助手进入「边看边说」的实时多模态形态。</p></div>
+      <div class="item-sources"><a href="https://openai.com/index/introducing-gpt-live-1-2/">官方公告</a> <a href="https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661">官方社区帖</a></div>
+    </div>
+
+  </div>
+
+  <!-- 03 二 技术与研究 -->
+  <div class="section" id="s2">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">二　技术与研究</h2>
+      <div class="section-sub">Tech &amp; Research</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 05</span><span class="tag">12-17，12-18 更新</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">05</span>Anthropic 开放 Claude Conjectures 并配套最多 1 亿美元资助</h3>
+      <div class="item-text">Claude agents 扫描公开基因组数据提出数百条未经验证的生物学猜想并公开（原始候选数万、人工筛至数百），资助口径为每项目 $120,000 现金（含最多 $20,000 间接成本）另加 $100,000 Claude 额度、总额最多 1 亿美元，官方称已有 4 条初步佐证（自家实验室 preprint、未同行评审）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对有实验条件的生物学团队：新增一条「AI 提出假设、人来验证」的申请渠道。</p></div>
+      <div class="item-sources"><a href="https://www.anthropic.com/conjectures">官方页</a> <a href="https://aibusinessweekly.net/p/anthropic-claude-conjectures-biology-grants">报道 1</a> <a href="https://www.sanctity.ai/signal/anthropic-claude-conjectures-e160">报道 2</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 06</span><span class="tag">12-16 报道</span></div>
+      <h3 class="item-title"><span class="no">06</span>GP-Tc 模型预测新材料超导温度，实验室合成实测吻合</h3>
+      <div class="item-text">Cornell 博后 Omri Lesser、Aaditya Panigrahi 团队与 MIT 博后 Natalie Maus、UPenn 的 Jacob Gardner 训练的统计模型 GP-Tc 预测 PtPb₃Bi 在 2.93K 超导，实验室合成实测 2.98K（误差 0.05K），论文发表于 Nature Materials（本周为期刊发表，arXiv 预印本 2510.07373 于 2025-10 已挂出）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对做材料计算的团队：「预测—合成—测量」闭环跑通的具体案例。</p></div>
+      <div class="item-sources"><a href="https://www.nature.com/articles/s41563-026-02819-9">Nature Materials 论文</a> <a href="https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors">Cornell Chronicle</a> <a href="https://www.miragenews.com/chemical-clue-guides-ai-to-new-superconductor-1795627/">报道</a></div>
+    </div>
+
+  </div>
+
+  <!-- 04 三 开源与工具 -->
+  <div class="section" id="s3">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">三　开源与工具</h2>
+      <div class="section-sub">Tools</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 07</span><span class="tag">12-14</span><span class="tag cat">AIGC</span></div>
+      <h3 class="item-title"><span class="no">07</span>阿里发布 Qwen-Image-2.1</h3>
+      <div class="item-text">7B Causal-MMDiT + Qwen3-VL-8B 的统一多模态扩散模型，单模型覆盖文生图、单/多图编辑与含透明通道的 RGBA 输出，开放权重；官方称 1024×1024 生成、8 张参考图条件下提速 6.7 倍（250.3s→37.4s，对比对象是自家 full-attention 基线），LMArena 开源榜第一（总榜第 16/17 名）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对设计产线：开源图像模型补齐「编辑 + 透明输出」能力，可直接用。</p></div>
+      <div class="item-sources"><a href="https://qwen.ai/blog?id=qwen-image-2.1">官方博客</a> <a href="https://af.net/realtime/alibaba-releases-qwen-image-2-1-with-6-70x-speedup-and-leads-lmarena-open-rankings/">报道</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 08</span><span class="tag">12-14</span><span class="tag cat">AIGC</span></div>
+      <h3 class="item-title"><span class="no">08</span>Fish Audio 发布 Realtime1-Mini</h3>
+      <div class="item-text">35B 总参/3B 激活的全双工语音 agent 模型，开放权重（官方自称 open weights，非 OSI 开源），许可为 Fish Audio Community License v1.1、年收入 50 万美元以下免费商用</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对本地/私有化语音 agent 场景：新增开放权重选项，商用授权按年收入门槛划分。</p></div>
+      <div class="item-sources"><a href="https://fish.audio/blog/fish-audio-realtime1-mini/">官方博客</a> <a href="https://huggingface.co/fishaudio/realtime1-mini-thinker">HuggingFace</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 09</span><span class="tag">12-16</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">09</span>Google 开源 CEL Skills</h3>
+      <div class="item-text">让 AI agent 编写、测试、调试、优化 CEL（Common Expression Language，策略与规则表达式语言）表达式的四组技能（cel-authoring/cel-debugging/cel-testing/cel-optimize，含 SKILL.md + cel-expr + cel-verifier）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对用 agent 写规则/策略表达式的团队：工具链补充。</p></div>
+      <div class="item-sources"><a href="https://opensource.googleblog.com/2026/12/">Google 开源博客</a></div>
+    </div>
+
+  </div>
+
+  <!-- 05 四 行业动态 -->
+  <div class="section" id="s4">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">四　行业动态</h2>
+      <div class="section-sub">Industry</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 10</span><span class="tag">12-16</span></div>
+      <h3 class="item-title"><span class="no">10</span>Replit 收购开源 AI 编码智能体 Cline</h3>
+      <div class="item-text">Replit 第四笔且最大的一笔收购，Cline 团队整体并入，代码保持 Apache 2.0，托管 credits 与 ClinePass 用到 2027-01-15；Replit 称仅靠 agent harness（智能体运行框架）改进就把某开源模型的 Terminal-Bench 2.1 成绩从 77.5% 提到 88.8%（自家内测、只改 harness，模型未点名）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对用 agent 编码工具的团队：开源 agent 被平台收购后的「开源承诺 vs 商业收口」走向是观察点。</p></div>
+      <div class="item-sources"><a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html">Replit 新闻稿</a> <a href="https://cline.bot/announcement">Cline 公告</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 11</span><span class="tag">12-14</span><span class="tag cat">数据基建</span></div>
+      <h3 class="item-title"><span class="no">11</span>ClickHouse 完成 5 亿美元 E 轮</h3>
+      <div class="item-text">Goldman Sachs Alternatives 领投，Palo Alto Networks 董事长兼 CEO Nikesh Arora 加入董事会，瞄 2028 IPO；估值按公司口径 $25B（Bloomberg 另按含已募资金口径报 $25.5B，两说并存）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对关注数据基建与 AI infra 的读者：agentic AI 的实时数据需求正在推高该类公司估值。</p></div>
+      <div class="item-sources"><a href="https://clickhouse.com/blog/clickhouse-raises-500-million-series-e">官方</a> <a href="https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/">TechCrunch</a> <a href="https://www.bloomberg.com/news/articles/2026-12-14/clickhouse-lands-500-million-eyes-2028-ipo">Bloomberg</a></div>
+    </div>
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 12</span><span class="tag">12-14，部分报道为 12-15</span></div>
+      <h3 class="item-title"><span class="no">12</span>PixVerse 发布 V7</h3>
+      <div class="item-text">单次生成最长 60 秒连续视频（60 秒模式为 beta）、2K、原生音频、40 镜头、0.1 秒级时序控制；厂商引述 Artificial Analysis 人类偏好投票称含音频文生视频首发第一、图生视频并列第一（Elo 1209、5,755 票，投票排名随票数变动）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>对视频生成用户：长视频生成从「片段拼接」走向单次连续生成。</p></div>
+      <div class="item-sources"><a href="https://www.businesswire.com/news/home/20261214033128/en/">新闻稿</a> <a href="https://af.net/realtime/pixverse-unveils-v7-video-model-generating-60-second-clips-at-2k/">报道</a></div>
+    </div>
+
+  </div>
+
+  <!-- 06 建议跟进 -->
+  <div class="section" id="follow">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2 class="section-title">建议跟进</h2>
+      <div class="section-sub">Follow-ups</div>
+    </div>
+    <div class="reading"><span class="reading-num">01</span><div><div class="reading-title">本地跑一跑 Muse Glimmer 1.5</div><div class="reading-desc">Apache 2.0、32GB 内存可跑（4-bit KV 量化口径），能低成本评测本地 agent 与编码表现。</div></div></div>
+    <div class="reading"><span class="reading-num">02</span><div><div class="reading-title">等 INTELLECT-4 第三方评测再决定是否进工具链</div><div class="reading-desc">官方领先 0.3 分系自评且个别基准落后，社区复测结果更可信。</div></div></div>
+    <div class="reading"><span class="reading-num">03</span><div><div class="reading-title">跟踪 Claude Conjectures 的验证结果</div><div class="reading-desc">4 条「初步佐证」仍是自家 preprint、未同行评审，能否复现是关键。</div></div></div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  数据说明：全文时间均为 UTC；覆盖窗口 2026-12-14 ～ 12-21，数据与口径按 2026-12-21 定稿原样呈现（含括号内口径说明），均经事实核查锁定，来源见各条链接。内容结论与取舍以主编定稿为准。<br>
+  已砍清单（留档，不入版面）：DeepSeek V4.1-Flash-1214（12-14）——第一块 5 条对 4 条上限，砍信息量最薄的增量更新（「超过 V4-Pro」为自家报告自测、「价格不变」无官方原文、价格数字仅聚合站口径）；「12-16 三组 Nature 报接近 270K 超导转变」——未证实（仅社交平台转述），且表述夸大（高压 187–272 GPa、零电阻最高约 236K，与「接近 270K 超导」差距明显）；Anthropic–五角大楼对峙——窗口内无新进展（稿中引文均落在 2–4 月），「本周截止日将至」与记录不符（180 天移除期限 9 月初已到期），2-27 停用令、9-25 D.C. 巡回 2:1 维持排除可溯，下期窗口内有新进展再报；另删/另改的说法（不成条，仅删改表述）：INTELLECT-4 的「MIT 许可」「day-0 vLLM 支持」无官方文字，删；DeepSeek 的「价格不变」与具体价格数字口径不一，删；Claude Conjectures「单项目最高约 12 万美元」按官方口径改为「$120k 现金（含 ≤$20k 间接）+ $100k Claude 额度」；GP-Tc 发表处由 Nature 改为 Nature Materials；Qwen「LMArena 第一」限定为「开源榜第一」；Fish Audio「开源」限定为「开放权重」。说明：本期 AI 设计师工具类无带日期的可靠新发布，按规范不硬凑；六类关注品类归入四块、不单开板块。
+</div>
+
+</div>
 </body>
 </html>
