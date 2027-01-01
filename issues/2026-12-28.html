@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 简报 · 2026-12-28</title>
+<!--
+  视觉基准：12-07 定版（semireport 长排版），样式与 DOM 结构复用 issues/2026-12-14.html 的 style/DOM，只换内容、不改版式。
+  内容＝2026-12-28 期主编定稿原样（13 条，四块 4/3/3/3；数字、口径限定与来源链接一字未改）。
+  迟发（原定 12-28，因平台故障顺延）：封面 hero-meta 与页脚已注。
+  六节结构（无图表模块）；纯 HTML 无 script；只交 HTML。
+  字号红线：正文 ≥14px、注释 ≥12px；对比度：正文 #333 对白 12.6:1，注释 #6b6b6b 对白 5.3:1。
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+  :root{
+    --black:#141414; --dark:#1a1a1a; --body:#333333; --secondary:#5f5f5f; --tertiary:#6b6b6b;
+    --border:#e0e0e0; --light:#ececec; --bg:#fafaf8; --white:#ffffff;
+    --red:#c0392b; --red-bg:#fdf2f2; --tag-bg:#f5f5f3;
+    --font:'Noto Sans SC','HarmonyOS Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    --mono:'JetBrains Mono','Menlo','Consolas',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font);color:var(--body);background:var(--white);line-height:1.8;font-size:15px}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;flex-wrap:nowrap}
+  .nav-brand{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--dark);white-space:nowrap}
+  .nav-right{font-family:var(--mono);font-size:14px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== COVER ZONE ===== */
+  .cover-zone{background:var(--white)}
+  .hero{max-width:760px;margin:0 auto;padding:80px 24px 40px}
+  .hero-label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,56px);font-weight:700;color:var(--black);line-height:1.18;letter-spacing:-.02em;margin-bottom:26px}
+  .hero-subtitle{font-size:16px;font-weight:400;color:var(--secondary);line-height:1.85;border-left:2px solid var(--border);padding-left:20px;max-width:580px}
+  .hero-meta{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+  .hero-meta-item{font-family:var(--mono);font-size:12px;color:var(--tertiary);padding:5px 12px;background:var(--white);border:1px solid var(--light);border-radius:4px}
+
+  /* ===== TOC ===== */
+  .toc{max-width:760px;margin:0 auto;padding:0 24px 48px}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+  .toc-item{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--body);transition:background .12s}
+  .toc-item:hover{background:var(--tag-bg);text-decoration:none}
+  .toc-num{font-family:var(--mono);font-size:12px;color:var(--red)}
+  .toc-label{font-size:14px;font-weight:500}
+
+  /* ===== CONTENT ZONE ===== */
+  .content-zone{background:var(--bg);border-top:1px solid var(--border);padding-top:64px}
+  .content{max-width:760px;margin:0 auto;padding:0 24px}
+  .section{margin-bottom:64px}
+  .section-head{margin-bottom:28px}
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em;display:block;margin-bottom:4px}
+  .section-title{font-size:26px;font-weight:700;color:var(--black);line-height:1.25;margin-bottom:4px}
+  .section-sub{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-transform:uppercase;letter-spacing:.06em}
+
+  /* ===== DIGEST（本期要点） ===== */
+  .digest{list-style:none}
+  .digest li{padding:16px 0;border-bottom:1px solid var(--light);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .digest-num{font-family:var(--mono);font-size:12px;color:var(--white);background:var(--dark);padding:2px 8px;border-radius:3px;flex-shrink:0}
+  .digest-text{font-size:15px;color:var(--dark);font-weight:500;line-height:1.75;flex:1 1 260px}
+  .digest-text b{font-weight:700}
+  .digest-ref{font-family:var(--mono);font-size:12px;color:var(--tertiary);white-space:nowrap}
+
+  /* ===== ITEMS（条目） ===== */
+  .item{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--light)}
+  .item:last-child{border-bottom:none}
+  .item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--secondary);background:var(--tag-bg);padding:2px 9px;border-radius:3px}
+  .tag.cat{color:var(--red);background:var(--red-bg)}
+  .item-title{font-size:18px;font-weight:700;color:var(--dark);line-height:1.45;margin-bottom:8px}
+  .item-title .no{font-family:var(--mono);color:var(--red);margin-right:10px;font-size:15px}
+  .item-text{font-size:15px;color:var(--body);line-height:1.85}
+  .item-text b{color:var(--dark)}
+  .hl-box{padding:14px 18px;margin:14px 0;border-radius:0 6px 6px 0}
+  .hl-box .label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .hl-box p{font-size:14px;line-height:1.8}
+  .hl-box.warn{background:linear-gradient(90deg,#fdf8f7,transparent);border-left:3px solid var(--red)}
+  .hl-box.warn .label{color:var(--red)}
+  .hl-box.warn p{color:var(--body)}
+  .hl-box.why{background:var(--tag-bg);border-left:3px solid var(--black)}
+  .hl-box.why .label{color:var(--tertiary)}
+  .hl-box.why p{color:var(--dark)}
+  .item-sources{margin-top:10px}
+  .item-sources a{font-family:var(--mono);font-size:12px;color:var(--tertiary);text-decoration:none;border-bottom:1px dotted var(--border);margin-right:12px;transition:color .12s,border-color .12s}
+  .item-sources a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+  /* ===== READING（建议跟进） ===== */
+  .reading{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--light)}
+  .reading:last-child{border-bottom:none}
+  .reading-num{font-family:var(--mono);font-size:22px;color:var(--secondary);line-height:1;padding-top:4px}
+  .reading-title{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px}
+  .reading-desc{font-size:14px;color:var(--secondary);line-height:1.8}
+
+  /* ===== FOOTER ===== */
+  .site-footer{max-width:760px;margin:48px auto 0;padding:24px 24px 56px;border-top:1px solid var(--border);font-family:var(--font);font-size:14px;color:var(--tertiary);line-height:1.9}
+
+  /* ===== MOBILE ===== */
+  @media (max-width:720px){
+    body{font-size:14.5px}
+    .nav-inner{padding:0 16px;height:52px}
+    .nav-brand{font-size:12px;letter-spacing:.08em}
+    .nav-right{font-size:14px}
+    .hero{padding:44px 20px 32px}
+    .hero-label{margin-bottom:14px}
+    .hero h1{margin-bottom:20px}
+    .hero-subtitle{font-size:14.5px;padding-left:14px}
+    .hero-meta{margin-top:22px;gap:8px}
+    .toc{padding:0 0 32px}
+    .toc-grid{display:flex;flex-wrap:nowrap;gap:8px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none}
+    .toc-grid::-webkit-scrollbar{display:none}
+    .toc-item{flex-shrink:0;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;background:var(--white);border:1px solid var(--light);border-radius:10px;min-width:110px}
+    .toc-item:hover{background:var(--white)}
+    .toc-label{white-space:nowrap}
+    .content-zone{padding-top:40px}
+    .content{padding:0 20px}
+    .section{margin-bottom:48px}
+    .section-title{font-size:22px}
+    .digest li{padding:14px 0;gap:8px}
+    .digest-text{flex-basis:100%;margin-top:4px}
+    .item-title{font-size:17px}
+    .item-text{font-size:14.5px}
+    .hl-box{padding:12px 14px;margin:12px 0}
+    .hl-box p{font-size:14px}
+    .reading{gap:12px;padding:18px 0}
+    .reading-title{font-size:15px}
+    .reading-desc{font-size:14px}
+    .site-footer{padding:24px 20px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">AI 简报</div>
+    <div class="nav-right">12-21 ～ 12-28（UTC）</div>
+  </div>
+</nav>
+
+<div class="cover-zone">
+
+  <div class="hero">
+    <div class="hero-label">Briefing</div>
+    <h1>AI 简报<br>2026-12-28</h1>
+    <div class="hero-subtitle">本期 13 条情报，一眼看清什么值得动手；全文经事实核查，数据出处与口径随文标注。迟发（原定 12-28，因平台故障顺延）。</div>
+    <div class="hero-meta">
+      <span class="hero-meta-item">2026-12-28</span>
+      <span class="hero-meta-item">覆盖 12-21 ～ 12-28（UTC）</span>
+      <span class="hero-meta-item">13 Items</span>
+      <span class="hero-meta-item">迟发（原定 12-28，因平台故障顺延）</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-grid">
+      <a class="toc-item" href="#digest"><span class="toc-num">01</span><span class="toc-label">本期要点</span></a>
+      <a class="toc-item" href="#s1"><span class="toc-num">02</span><span class="toc-label">重大发布与模型更新</span></a>
+      <a class="toc-item" href="#s2"><span class="toc-num">03</span><span class="toc-label">技术与研究</span></a>
+      <a class="toc-item" href="#s3"><span class="toc-num">04</span><span class="toc-label">开源与工具</span></a>
+      <a class="toc-item" href="#s4"><span class="toc-num">05</span><span class="toc-label">行业动态</span></a>
+      <a class="toc-item" href="#follow"><span class="toc-num">06</span><span class="toc-label">建议跟进</span></a>
+    </div>
+  </div>
+
+</div>
+
+<div class="content-zone">
+<div class="content">
+
+  <!-- 01 本期要点 -->
+  <div class="section" id="digest">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">本期要点</h2>
+      <div class="section-sub">Digest</div>
+    </div>
+    <ul class="digest">
+      <li><span class="digest-num">01</span><span class="digest-text"><b>Claude Opus 5.6 / Sonnet 5.6 发布</b>——本周唯一可即刻投产的旗舰升级，加量不加价。</span><span class="digest-ref">条 1</span></li>
+      <li><span class="digest-num">02</span><span class="digest-text"><b>OpenAI 声称证明 BSD 猜想强形式</b>——距弱形式仅 6 天，成立是 60 年难题的突破，翻车同样是大新闻。</span><span class="digest-ref">条 5</span></li>
+      <li><span class="digest-num">03</span><span class="digest-text"><b>国产 Flash 模型周内三连，权重接连开放</b>——「国模 + 国芯」绑定加深（IDC 数据：2026 上半年国产 AI 芯片出货占比 63.9%，人民网转引）。</span><span class="digest-ref">条 4</span></li>
+      <li><span class="digest-num">04</span><span class="digest-text"><b>中美 AI 管制与立法同周推进</b>——芯片管制与立法在圣诞周同时落地，直接影响国产算力与模型出海。</span><span class="digest-ref">条 12</span></li>
+      <li><span class="digest-num">05</span><span class="digest-text"><b>《Science》：医生盲评三大前沿模型的临床抗压表现</b>——医疗 AI 落地的关键不是会不会，而是顶不顶得住患者要求，且有同行评议背书。</span><span class="digest-ref">条 6</span></li>
+    </ul>
+  </div>
+
+  <!-- 02 一 重大发布与模型更新 -->
+  <div class="section" id="s1">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">一　重大发布与模型更新</h2>
+      <div class="section-sub">Releases &amp; Model Updates</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 01</span><span class="tag">12-21</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">01</span>Claude Opus 5.6 / Sonnet 5.6 发布（Anthropic，12-21）</h3>
+      <div class="item-text">价格持平上代（Opus $4/$20、Sonnet $2/$10 每百万 token），Sonnet 5.6 成免费档默认模型，符合条件付费套餐假日双倍限额至 2027-01-03，进 GitHub Copilot，随后（约 12-25）进入 Microsoft 365 Copilot</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>本周唯一可即刻投产的旗舰升级，加量不加价。</p></div>
+      <div class="item-sources"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 官方</a> <a href="https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/">GitHub Copilot changelog</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 02</span><span class="tag">12-21</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">02</span>OpenAI GPT-Ada（Voyager 早期访问）+ GPT-6.2 Cyber（12-21）</h3>
+      <div class="item-text">最强新模型 GPT-Ada 改为对选定机构申请/邀请制早期访问（芯片设计/软工/机器人/游戏），GPT-6.2 Cyber 经 Daybreak 仅限授权安全用途（API、Codex、Amazon Bedrock）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>与 Anthropic 同周收紧外部访问，「能力越强、门越窄」成一周模式。</p></div>
+      <div class="item-sources"><a href="https://openai.com/index/voyager/">OpenAI Voyager</a> <a href="https://openai.com/index/introducing-gpt-6-2-cyber/">OpenAI GPT-6.2 Cyber</a> <a href="https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/">路透 12-21</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 03</span><span class="tag">12-22</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">03</span>Kimi K3.2 Flash（月之暗面，12-22）</h3>
+      <div class="item-text">首款轻量 Flash 模型，100 万上下文，官方称已适配华为昇腾 950DT、平头哥真武 890 等国产芯片；价格为两套官方区域价并列：国内输入 2 元/输出 8 元、海外输入 $0.30/输出 $1.20（每百万 token），较 K3.1 Pro 输入降约 85%、输出降约 88%</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>美国加码芯片管制后首个「降本 + 国产算力」新模型。</p></div>
+      <div class="item-sources"><a href="https://platform.kimi.com/docs/pricing/chat">Kimi 官方定价页</a> <a href="https://finance.eastmoney.com/a/202612223961317380.html">东方财富 12-22</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 04</span><span class="tag">12-23→25</span><span class="tag cat">大模型</span></div>
+      <h3 class="item-title"><span class="no">04</span>国产 Flash 模型周内三连，权重接连开放（12-23→25）</h3>
+      <div class="item-text">GLM-5.4 权重 12-23 上 Hugging Face（754B，MXFP8/BF16 两档；模型 11-23 首发、12-02 API 上线，本次为权重开放、非首发）、腾讯 Hy4.1 Flash 12-24 开放权重（220B 总参/12B 激活 MoE）、蚂蚁 Ling-3.3-flash 开源（560B/25B 激活、1M 上下文、MIT；12-24 权重上架、12-25 官方公布）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>「国模 + 国芯」绑定加深（IDC 数据：2026 上半年国产 AI 芯片出货占比 63.9%，人民网转引）。</p></div>
+      <div class="item-sources"><a href="https://developer.aliyun.com/article/1804990">阿里云开发者社区时间线</a> <a href="https://hk.news.yahoo.com/glm-5-4-%E6%AC%8A%E9%87%8D%E5%85%AC%E9%96%8B-loop-200155877.html">Yahoo HK</a> <a href="https://cloud.tencent.cn/developer/article/2820987">腾讯云</a> <a href="https://himiao.ai/news/2026-12-25-ant-ling-33-flash-open-weights">himiao</a> <a href="https://finance.people.com.cn/n1/2026/1222/c1004-40855609.html">人民网 12-22</a></div>
+    </div>
+
+  </div>
+
+  <!-- 03 二 技术与研究 -->
+  <div class="section" id="s2">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">二　技术与研究</h2>
+      <div class="section-sub">Tech &amp; Research</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 05</span><span class="tag">手稿 12-25</span></div>
+      <h3 class="item-title"><span class="no">05</span>OpenAI 声称证明 BSD 猜想强形式（手稿落款 12-25）</h3>
+      <div class="item-text">8 篇手稿共 2,478 页 + Lean 形式化进入公开数学库，称对所有阿贝尔簇证明 BSD 公式；措辞保持「声称」——MIT Andrew Sutherland 的 48 项 Lean 核验覆盖的是 12-19 弱形式批次，12-25 强形式新稿目前无独立核验，仓库自述「约 42% 顶层结果已形式化」</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>距弱形式仅 6 天，成立是 60 年难题的突破，翻车同样是大新闻。</p></div>
+      <div class="item-sources"><a href="https://github.com/openai/math">openai/math 仓库</a> <a href="https://math.mit.edu/~drew/openai-bsd">Sutherland 核验页</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 06</span><span class="tag">12-24</span></div>
+      <h3 class="item-title"><span class="no">06</span>《Science》：医生盲评三大前沿模型的临床抗压表现（12-24）</h3>
+      <div class="item-text">Weill Cornell + 哈佛团队设 30 个临床场景（胸痛、胎动减少等）、12 专科、6 轮模拟患者施压，由医生盲评：首轮 95.6% 给出安全建议，六轮后降至 82.6%；首批 GPT-5.5、Gemini 3.1 Pro、Claude Opus 4.7，后扩至 13 模型</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>医疗 AI 落地的关键不是会不会，而是顶不顶得住患者要求，且有同行评议背书。</p></div>
+      <div class="item-sources"><a href="https://hub.baai.ac.cn/view/61153">智源社区拆解</a> <a href="https://m.sohu.com/a/1120868207_223764">搜狐</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 07</span><span class="tag">12-22</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">07</span>微软：AI agents 写了 Windows 11 Photos Gallery 前端大部分代码（12-22）</h3>
+      <div class="item-text">微软官方博客（Command Line blog）披露项目起于 2026-03 内部黑客松、五周原型期 1,021 commits，工具链 5 月从 Claude Code 迁到 GitHub Copilot，混用 Anthropic 与 OpenAI 模型</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>少见的官方级「agent 写生产前端」一手工程案例。</p></div>
+      <div class="item-sources"><a href="https://9to5windows.com/windows-11-photos-gallery-ai-agents">9to5Windows</a>（引微软 12-22 博客）</div>
+    </div>
+
+  </div>
+
+  <!-- 04 三 开源与工具 -->
+  <div class="section" id="s3">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">三　开源与工具</h2>
+      <div class="section-sub">Tools</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 08</span><span class="tag">12-23</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">08</span>Nous Research Hermes Agent v1.1.0（12-23）</h3>
+      <div class="item-text">开源 agent 运行时新增多机协同（hermes machines，官方说法「One agent, all your machines」）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>开源 agent 运行时向多机协作演进。</p></div>
+      <div class="item-sources"><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">GitHub Releases v1.1.0</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 09</span><span class="tag">12-26</span><span class="tag cat">AI Agent</span></div>
+      <h3 class="item-title"><span class="no">09</span>OpenFactory 全开源（Agently Labs，12-26）</h3>
+      <div class="item-text">MIT 许可，把用户已有的 AI 订阅整合成单一终端「代码工厂」，零依赖私有服务，代码与凭据留在本地</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>「订阅整合」类 agent 工具链开源化。</p></div>
+      <div class="item-sources"><a href="https://github.com/AgentlyLabs/OpenFactory">GitHub AgentlyLabs/OpenFactory</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 10</span><span class="tag">12-27→28</span><span class="tag cat">AI 设计师工具</span></div>
+      <h3 class="item-title"><span class="no">10</span>开源 agentic 设计画布三连发（12-27→28）</h3>
+      <div class="item-text">Sheet（12-27，agent 直接生成 HTML/CSS/Three.js 的开源画布）、OpenPencil（12-28，本地运行的开源界面编辑器，外部 agent 实时改图层；注意与重名项目区分）、Crystal（12-28，开源 agentic 设计编辑器，内置聊天支持 35+ agent，报道时仅 3 stars）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>AI 设计师工具从「生成一张图」转向「agent 可读写的结构化设计文件」，三家同周押注同一方向。</p></div>
+      <div class="item-sources"><a href="https://github.com/aryanjsingh/sheet">Sheet</a> <a href="https://github.com/open-pencil/open-pencil">OpenPencil</a> <a href="https://github.com/crystal-inc/crystal">Crystal</a></div>
+    </div>
+
+  </div>
+
+  <!-- 05 四 行业动态 -->
+  <div class="section" id="s4">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">四　行业动态</h2>
+      <div class="section-sub">Industry</div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 11</span><span class="tag">12-21→23</span></div>
+      <h3 class="item-title"><span class="no">11</span>一周四起 AI 并购/合并（12-21→23）</h3>
+      <div class="item-text">SAP 与 Pigment 进入独家谈判（12-22，报道价 CNBC 约 $3B / FT €3B 约 $3.2B，未官方确认）、Cohere 与 Aleph Alpha 合并完成（12-23）、Palo Alto Networks 收购 Terra Security（12-23，报道价约 5 亿–5.5 亿美元）、micro1 收购 OpenHands（12-21，收购方自述 &gt;$1 亿含 retention）</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>资本从投模型转向买 agent 能力与企业入口；金额均为报道价/未官方确认。</p></div>
+      <div class="item-sources"><a href="https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html">CNBC</a> <a href="https://cohere.com/blog/blog/cohere-and-aleph-alpha-complete-business-combination">Cohere 官方</a> <a href="https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats">TechCrunch</a> <a href="https://micro1.ai/blog/micro1-acquires-openhands">micro1 官方</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 12</span><span class="tag">12-21→28</span></div>
+      <h3 class="item-title"><span class="no">12</span>中美 AI 管制与立法同周推进（12-21→28）</h3>
+      <div class="item-text">美国众院 12-21 通过《2026 出口管制现代化法案》（331-0）；特朗普表态按时间线先后：此前称「将签署」，12-27（Truth Social）转为不签署、不否决、让法案不经签署自动生效，称其「not necessary」；中国商务部 12-25 回应称美方举措「严重冲击全球产供链稳定」「必将引发国际产供链的巨大震荡和混乱」并威胁反制；全国人大常委会 12-28→31 会议，AI 法草案 12-28 已提请初次审议</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>芯片管制与立法在圣诞周同时落地，直接影响国产算力与模型出海。</p></div>
+      <div class="item-sources"><a href="https://cnbc.com/2026/12/27/trump-chip-export-control-bill.html">CNBC 12-27</a> <a href="https://news.cn/world/20261225/a6c1ac97cfaa46f29d6e7b2dc32a837e/c.html">新华社·商务部 12-25</a> <a href="https://news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html">新华社·人大 12-28</a></div>
+    </div>
+
+    <div class="item">
+      <div class="item-tags"><span class="tag">条 13</span><span class="tag">12-27</span></div>
+      <h3 class="item-title"><span class="no">13</span>Google DeepMind 对 Gemini Carbon/Neon 加密码破解护栏（12-27）</h3>
+      <div class="item-text">拦截破解常用密码体制的请求，防御性安全、教育、证明检查仍可用，禁止使用政策将更新（尚未生效）；继 Anthropic（12-8）与 OpenAI（12-17）后第三家</div>
+      <div class="hl-box why"><div class="label">为什么值得关注</div><p>「拒绝密码分析」正成行业默认。</p></div>
+      <div class="item-sources"><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">DeepMind 官方博客</a></div>
+    </div>
+
+  </div>
+
+  <!-- 06 建议跟进 -->
+  <div class="section" id="follow">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2 class="section-title">建议跟进</h2>
+      <div class="section-sub">Follow-ups</div>
+    </div>
+    <div class="reading"><span class="reading-num">01</span><div><div class="reading-title">BSD 强形式独立核验</div><div class="reading-desc">12-25 强形式手稿目前零独立核验，盯 Sutherland 核验页与数学社区反应。为什么值得关注：弱→强仅 6 天，任一方向都是大新闻。</div><div class="item-sources"><a href="https://math.mit.edu/~drew/openai-bsd">Sutherland 核验页</a></div></div></div>
+    <div class="reading"><span class="reading-num">02</span><div><div class="reading-title">Kimi K3.2 Flash 权重与 API 落地节奏</div><div class="reading-desc">权重与 API 的实际开放进度可验证「国产芯片适配」是宣传还是可复现工程能力。为什么值得关注：这是「国模 + 国芯」叙事的第一个可复现性检验点。</div><div class="item-sources"><a href="https://platform.kimi.com/docs/pricing/chat">Kimi 官方定价页</a></div></div></div>
+    <div class="reading"><span class="reading-num">03</span><div><div class="reading-title">中国 agent 平台收缩</div><div class="reading-desc">时间口径：窗内是 36氪 12-25「集体收缩」综合报道，停服事件本身在窗外（百度 AgentBuilder 官方公告 12-31 停服、能力并入「百度一镜」；字节扣子企业版 11-30 起停收新客）；腾讯 QClaw 关停官方公告未核到、不列。为什么值得关注：若收缩持续，是国内 agent 生态整合的拐点信号。</div><div class="item-sources"><a href="https://m.ithome.com/html/1042616.htm">IT之家引百度停服公告</a> <a href="https://m.36kr.com/p/4114877101545351">36氪引百度公告</a> <a href="https://m.36kr.com/p/4055286987838595">36氪引扣子下线公告</a></div></div></div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  数据说明：全文时间均为 UTC；覆盖窗口 2026-12-21 ～ 12-28，数据与口径按 2026-12-28 定稿原样呈现（含括号内口径说明），均经事实核查锁定，来源见各条链接。迟发（原定 12-28，因平台故障顺延）。内容结论与取舍以主编定稿为准。<br>
+  已砍清单（留档，不入版面）：条目 8 的「跨机器 agent 群聊」「桌面文件版本历史」「343 PR」三个子点——官方 Release Notes 核不到出处，按「补不到即砍」砍，条目收缩为已核的多机协同；「关停潮」中腾讯 QClaw 一句——官方公告未核到，砍（百度、字节有一手公告，随「建议跟进 3」保留）；PAN-Terra 金额「$450–550M」写法——$450M 下限查无出处，改「约 5 亿–5.5 亿美元（报道价）」；条目 12 法案「生效结果」及 12-28 后走向——出窗且走向反复矛盾，本期只写 12-27 表态；出窗后续不入正文——Kimi API 12-29 上线、openai/math 12-30 更新、法案生效走向反复（留档，供 01-04 期参考）；第一棒已砍清单照旧留档（Elyx 1.0、12-30→31 出窗条目、单厂商公测、例行版本升级等），不重复上版。
+</div>
+
+</div>
+</body>
+</html>
